@@ -1,0 +1,51 @@
+/* Gaya sederhana, belum dipoles. */
+:root {
+  --bg: #f4f4f1;
+  --card: #fff;
+  --line: #e3e3df;
+  --ink: #1d1f24;
+  --muted: #4f5562;
+  --blue: #2a4fa8;
+  --mark: #f8e49a;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: system-ui, sans-serif; }
+h1 { font-family: Georgia, serif; font-weight: 400; font-size: 44px; line-height: 1.15; margin: 12px 0; }
+.mono { font-family: ui-monospace, monospace; font-size: 14px; }
+.muted { color: var(--muted); font-size: 15px; }
+.top { display: flex; gap: 12px; align-items: center; padding: 12px 40px; background: var(--card); border-bottom: 1px solid var(--line); }
+.brand { font-family: Georgia, serif; font-size: 22px; }
+.layout { display: flex; gap: 32px; padding: 24px 40px; align-items: flex-start; }
+.side { flex: 0 0 300px; display: flex; flex-direction: column; gap: 16px; }
+.feed { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+.card, .post { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+.post header { display: flex; gap: 12px; align-items: center; }
+.post p { margin: 0; font-size: 18px; line-height: 1.5; }
+.post-active { border: 1.5px solid var(--ink); }
+.post-done { opacity: 0.55; }
+mark { background: var(--mark); }
+.avatar { width: 40px; height: 40px; border-radius: 50%; background: #eeeeea; display: grid; place-items: center; font-size: 13px; }
+.avatar.dark { background: var(--ink); color: #fff; border-radius: 10px; flex: 0 0 40px; }
+.admin { display: flex; gap: 12px; align-items: flex-start; }
+.image { background: #cbd2da; border-radius: 12px; height: 140px; display: flex; align-items: flex-end; padding: 10px; font-size: 13px; }
+.row { display: flex; justify-content: space-between; gap: 12px; }
+.meter { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.bar { height: 6px; border-radius: 3px; background: #e6e6e2; }
+.bar > div { height: 100%; border-radius: 3px; background: var(--blue); }
+.buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+button { font: inherit; font-weight: 600; padding: 10px 20px; border-radius: 10px; border: 1.5px solid #cfcfca; background: #fff; color: var(--ink); cursor: pointer; }
+button.primary { background: var(--blue); border-color: var(--blue); color: #fff; align-self: flex-start; }
+button:disabled { opacity: 0.4; cursor: not-allowed; }
+.choice.on, .tab.on { border-color: var(--blue); color: var(--blue); background: #eef2fb; }
+.choice { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.choice small { color: var(--muted); font-weight: 400; text-align: left; }
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.hero { display: flex; gap: 48px; padding: 48px 64px; align-items: center; flex-wrap: wrap; }
+.hero > * { flex: 1 1 400px; display: flex; flex-direction: column; gap: 16px; }
+.lead { font-size: 19px; color: var(--muted); max-width: 520px; }
+.report { padding: 32px 64px; display: flex; flex-direction: column; gap: 16px; }
+.cols { display: flex; gap: 20px; flex-wrap: wrap; }
+.cols > .card { flex: 1 1 260px; }
+.overlay { position: fixed; inset: 0; background: rgba(29, 31, 36, 0.55); display: flex; justify-content: center; padding-top: 100px; }
+.modal { background: #fff; border-radius: 20px; padding: 32px; width: min(640px, 92vw); height: fit-content; display: flex; flex-direction: column; gap: 12px; }
+.modal h2 { font-family: Georgia, serif; font-weight: 400; font-size: 32px; margin: 0; }
