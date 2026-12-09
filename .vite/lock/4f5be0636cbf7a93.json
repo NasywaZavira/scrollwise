@@ -1,0 +1,14 @@
+{
+  "command": "dev",
+  "root": "D:/1-KULIAH/SEM 5/EtProf/scrollwise",
+  "configFile": null,
+  "mode": "development",
+  "pid": 12560,
+  "startTime": "win32:639324099123492947",
+  "urls": {
+    "local": [
+      "http://localhost:5173/"
+    ],
+    "network": []
+  }
+}
