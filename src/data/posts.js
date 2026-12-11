@@ -42,7 +42,7 @@ const noImg = 'No image.'
 
 const BASE = (import.meta.env && import.meta.env.BASE_URL) || '/'
 const photo = (id, alt, credit = '') => ({
-  src: BASE + 'images/' + id + '.png',
+  src: BASE + 'images/' + id + '.webp',
   alt,
   credit,
 })
