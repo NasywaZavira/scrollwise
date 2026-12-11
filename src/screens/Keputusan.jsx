@@ -6,6 +6,9 @@ export default function Keputusan({ post, state, dispatch }) {
     <div className="feed">
       <Post post={post} active />
       <section className="card">
+        {state.checked.length === 0 && (
+          <p className="hint">You have not reviewed this post yet. Checking it first usually leads to a better decision.</p>
+        )}
         <div className="muted">Your decision</div>
         <div className="buttons">
           {Object.entries(ACTIONS).map(([key, label]) => (
@@ -18,7 +21,7 @@ export default function Keputusan({ post, state, dispatch }) {
             </button>
           ))}
         </div>
-        <div className="muted">Select any tactics you recognize (optional)</div>
+        <div className="muted">Tactics used (optional)</div>
         <div className="buttons">
           {TRICKS.map((t) => (
             <button
@@ -31,11 +34,7 @@ export default function Keputusan({ post, state, dispatch }) {
             </button>
           ))}
         </div>
-        <button
-          className="primary"
-          disabled={!state.decision}
-          onClick={() => dispatch({ type: 'KIRIM' })}
-        >
+        <button className="primary" disabled={!state.decision} onClick={() => dispatch({ type: 'KIRIM' })}>
           Submit decision
         </button>
       </section>
