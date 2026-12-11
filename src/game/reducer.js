@@ -1,30 +1,59 @@
-// Inti alur permainan: satu reducer, mudah dites tanpa React.
-// Layar: beranda -> linimasa -> (periksa) -> keputusan -> meter -> linimasa ... -> laporan
-
-import { INITIAL_METERS, POSTS } from '../data/posts.js'
+import { INITIAL_METERS, POSTS, SESSION_SIZE } from '../data/posts.js'
 
 export const clamp = (n) => Math.max(0, Math.min(100, n))
 
-export function initialState(posts = POSTS) {
+function shuffle(arr) {
+  const a = [...arr]
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[a[i], a[j]] = [a[j], a[i]]
+  }
+  return a
+}
+
+export function pickPosts(bank, n = SESSION_SIZE) {
+  const safe = shuffle(bank.filter((p) => p.tricks.length === 0))
+  const first = safe[0]
+  const rest = shuffle(bank.filter((p) => p !== first)).slice(0, n - (first ? 1 : 0))
+  return shuffle(first ? [first, ...rest] : rest)
+}
+
+export function initialState(bank = POSTS) {
   return {
     screen: 'beranda',
-    posts,
-    activeId: null, // unggahan yang sedang diperiksa/diputuskan
+    bank,
+    posts: pickPosts(bank),
+    activeId: null,
     meters: { ...INITIAL_METERS },
-    decision: null, // 'biarkan' | 'konteks' | 'hapus'
-    marked: [], // trik yang ditandai pemain pada unggahan aktif
-    checked: [], // tab pemeriksaan yang sudah dibuka pada unggahan aktif
-    lastResult: null, // hasil keputusan terakhir untuk modal meter
-    history: [], // satu entri per unggahan yang sudah diputuskan
+    decision: null,
+    marked: [],  
+    checked: [],
+    lastResult: null,
+    history: [],
   }
 }
 
 export function reducer(state, action) {
   switch (action.type) {
     case 'MULAI':
-      return { ...initialState(state.posts), screen: 'linimasa' }
+      return { ...initialState(state.bank), screen: 'linimasa' }
 
-    case 'PERIKSA': // tahap 2
+    case 'KEMBALI':
+      switch (state.screen) {
+        case 'linimasa':
+          return { ...state, screen: 'beranda' }
+        case 'periksa':
+        case 'laporan':
+          return { ...state, screen: 'linimasa' }
+        case 'keputusan':
+          return { ...state, screen: state.from ?? 'linimasa' }
+        case 'meter':
+          return reducer(state, { type: 'LANJUT' })
+        default:
+          return state
+      }
+
+    case 'PERIKSA':
       return {
         ...state,
         screen: 'periksa',
@@ -39,10 +68,11 @@ export function reducer(state, action) {
         ? state
         : { ...state, checked: [...state.checked, action.tab] }
 
-    case 'PUTUSKAN': // tahap 3 (boleh langsung dari linimasa atau dari periksa)
+    case 'PUTUSKAN':
       return {
         ...state,
         screen: 'keputusan',
+        from: state.screen,
         activeId: action.id ?? state.activeId,
         decision: null,
         marked: [],
@@ -52,7 +82,7 @@ export function reducer(state, action) {
     case 'PILIH_AKSI':
       return { ...state, decision: action.decision }
 
-    case 'TANDAI_TRIK': // tahap 4
+    case 'TANDAI_TRIK':
       return {
         ...state,
         marked: state.marked.includes(action.trik)
@@ -61,7 +91,6 @@ export function reducer(state, action) {
       }
 
     case 'KIRIM': {
-      // tahap 5
       if (!state.decision) return state
       const post = state.posts.find((p) => p.id === state.activeId)
       const delta = post.effects[state.decision]
@@ -101,12 +130,17 @@ export function reducer(state, action) {
       }
     }
 
+    case 'LAPORAN':
+      return state.history.length
+        ? { ...state, screen: 'laporan', activeId: null, decision: null, marked: [], checked: [] }
+        : state
+
     default:
       return state
   }
 }
 
-// Tahap 6: rekap untuk laporan akhir.
+
 export function buildReport(state) {
   const count = (key) => {
     const out = {}
