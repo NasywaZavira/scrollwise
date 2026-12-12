@@ -21,13 +21,13 @@ export default function Keputusan({ post, state, dispatch }) {
             </button>
           ))}
         </div>
-        <div className="muted">Tactics used (optional)</div>
+        <div className="muted">Tricks used (optional)</div>
         <div className="buttons">
           {TRICKS.map((t) => (
             <button
               key={t}
               className={state.marked.includes(t) ? 'choice on' : 'choice'}
-              onClick={() => dispatch({ type: 'TANDAI_TRIK', trik: t })}
+              onClick={() => dispatch({ type: 'TOGGLE_TRICK', trick: t })}
             >
               <span>{t}</span>
               <small>{TRICK_DESCRIPTIONS[t]}</small>

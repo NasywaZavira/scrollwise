@@ -33,7 +33,7 @@ export default function MeterModal({ result, entry, dispatch }) {
           )
         })}
         <div className="feedback">
-          {noTrick && <p className="good">✓ This post did not use any of the listed tactics.</p>}
+          {noTrick && <p className="good">✓ This post did not use any of the listed tricks.</p>}
           {recognized.length > 0 && <p className="good">✓ Identified: {recognized.join(', ')}</p>}
           {missed.length > 0 && <p className="bad">✗ Missed: {missed.join(', ')}</p>}
           {wrong.length > 0 && <p className="bad">✗ Incorrectly selected: {wrong.join(', ')}</p>}

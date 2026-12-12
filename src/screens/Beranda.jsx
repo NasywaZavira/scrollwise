@@ -13,7 +13,7 @@ export default function Beranda({ sample, dispatch }) {
         <ol className="steps">
           <li>Review</li>
           <li>Decide</li>
-          <li>Identify tactics</li>
+          <li>Identify tricks</li>
           <li>See the impact</li>
         </ol>
         <button className="primary" onClick={() => dispatch({ type: 'MULAI' })}>

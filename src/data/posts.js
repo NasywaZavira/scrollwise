@@ -1,19 +1,15 @@
 export const TRICKS = [
-  'Impersonation',
-  'Emotion',
-  'Polarization',
-  'Conspiracy',
-  'Discredit',
-  'Trolling',
+  'Emotional bait',
+  'Outdated context',
+  'Fake authority',
+  'Buzzer account',
 ]
 
 export const TRICK_DESCRIPTIONS = {
-  Impersonation: 'Mimicking a trusted account or identity.',
-  Emotion: 'Triggering strong emotions such as anger or fear.',
-  Polarization: 'Dividing public opinion into opposing camps.',
-  Conspiracy: 'Spreading conspiracy narratives.',
-  Discredit: 'Undermining the credibility of other parties or sources.',
-  Trolling: 'Instigating conflict or engaging in online provocation.',
+  'Emotional bait': 'Uses fear, anger, or urgency to provoke a reaction or rapid sharing.',
+  'Outdated context': 'Presents old or unrelated material as if it were current or from a different event or place.',
+  'Fake authority': 'Impersonates an official or trusted institution to make a false claim or request seem legitimate.',
+  'Buzzer account': 'Uses coordinated or inauthentic accounts to amplify a message, attack critics, or manufacture support.',
 }
 
 export const ACTIONS = { biarkan: 'Leave as is', konteks: 'Add context', hapus: 'Remove' }
@@ -36,7 +32,7 @@ export const METER_LABELS = {
 }
 
 export const SESSION_SIZE = 5
-export const FEATURED_ID = 'banjirlama'
+export const FEATURED_ID = 'hoakskantin'
 
 const noImg = 'No image.'
 
@@ -58,6 +54,31 @@ const FX = {
 
 export const POSTS = [
   {
+    id: 'hoakskantin',
+    label: 'False claim that all campus canteens will close',
+    name: 'Campus Official Info',
+    handle: '@campus_official_info',
+    age: '20 minutes ago',
+    text: 'Campus will close all canteens starting Monday. Source inside the rectorate. Share before it\'s deleted.',
+    highlights: [],
+    image: photo('banjirlama', 'A flood from 2019 presented as a current campus photo'),
+    replies: '276',
+    reposts: '1.2K',
+    tricks: ['Emotional bait', 'Outdated context', 'Fake authority'],
+    checks: {
+      Source: 'The post offers no official notice or verifiable source for the claimed closure.',
+      Date: 'It gives no date beyond "Monday" and does not identify when the photo was taken.',
+      Account: 'This account was created three days ago and is not an official campus channel.',
+      Image: 'The flood photo is from 2019 and does not show the campus canteens closing.',
+    },
+    effects: FX.hoaks,
+    impact: {
+      biarkan: 'Students may believe all canteens are closing, spread the rumor, and lose trust in campus updates.',
+      konteks: 'Readers can verify the claim with official campus channels, reducing confusion while explaining that the image is from 2019.',
+      hapus: 'The false announcement stops spreading, but readers lose a chance to learn how to verify alarming claims.',
+    },
+  },
+  {
     id: 'parkiran',
     label: 'Angry post about a crowded parking lot',
     name: 'Campus Voice',
@@ -68,7 +89,7 @@ export const POSTS = [
     image: photo('parkiran', 'A crowded campus parking lot'),
     replies: '312',
     reposts: '540',
-    tricks: ['Emotion', 'Discredit'],
+    tricks: ['Emotional bait'],
     checks: {
       Source: 'There is no data about parking capacity, vehicle counts, or a statement from the university.',
       Date: 'It is unclear when the photo was taken. A single photo cannot support the claim "every day."',
@@ -93,7 +114,7 @@ export const POSTS = [
     image: null,
     replies: '241',
     reposts: '1.4K',
-    tricks: ['Emotion', 'Impersonation'],
+    tricks: ['Fake authority', 'Emotional bait'],
     checks: {
       Source: 'There is no memo number, signature, or link to the academic portal.',
       Date: 'It only says "tomorrow" without giving a full date.',
@@ -109,7 +130,7 @@ export const POSTS = [
   },
   {
     id: 'beasiswacabut',
-    label: 'Conspiracy about scholarships being secretly revoked',
+    label: 'Unsupported claim that scholarships are being secretly revoked',
     name: 'Student Scholarship Alerts',
     handle: '@student_scholarships',
     age: '1 hour ago',
@@ -118,7 +139,7 @@ export const POSTS = [
     image: null,
     replies: '98',
     reposts: '2.1K',
-    tricks: ['Conspiracy', 'Emotion'],
+    tricks: ['Emotional bait'],
     checks: {
       Source: 'It names no scholarship provider, policy, or document supporting the claim.',
       Date: 'There is no date or clear deadline.',
@@ -128,7 +149,7 @@ export const POSTS = [
     effects: FX.hoaks,
     impact: {
       biarkan: 'Fear drives people to forward the message, spreading the threat across hundreds of group chats.',
-      konteks: 'Readers learn that pressure to "share this now" can be a manipulation tactic.',
+      konteks: 'Readers learn that pressure to "share this now" can be a manipulation trick.',
       hapus: 'The chain message stops spreading without silencing criticism or opinion.',
     },
   },
@@ -143,7 +164,7 @@ export const POSTS = [
     image: photo('banjirlama', 'Flooding near a campus building'),
     replies: '187',
     reposts: '905',
-    tricks: ['Conspiracy', 'Emotion'],
+    tricks: ['Outdated context', 'Emotional bait'],
     checks: {
       Source: 'There is no university announcement or location information about affected buildings.',
       Date: 'The post says "today" but gives no information about when the photo was taken.',
@@ -168,7 +189,7 @@ export const POSTS = [
     image: photo('wisuda', 'A crowd at a graduation ceremony'),
     replies: '64',
     reposts: '130',
-    tricks: ['Impersonation'],
+    tricks: ['Fake authority', 'Outdated context'],
     checks: {
       Source: 'There is no enrollment data or announcement from the admissions office.',
       Date: 'It is unclear which admissions period this post refers to.',
@@ -193,7 +214,7 @@ export const POSTS = [
     image: photo('gedunglain', 'A modern university building'),
     replies: '143',
     reposts: '260',
-    tricks: ['Impersonation'],
+    tricks: ['Fake authority', 'Outdated context'],
     checks: {
       Source: 'The university has made no announcement about constructing or opening a new building.',
       Date: 'There is no opening date or schedule for the building.',
@@ -218,7 +239,7 @@ export const POSTS = [
     image: null,
     replies: '76',
     reposts: '412',
-    tricks: ['Impersonation', 'Emotion'],
+    tricks: ['Fake authority', 'Emotional bait'],
     checks: {
       Source: 'The application link is shortened and does not lead to the university’s official website.',
       Date: 'There is no clear selection schedule or application deadline.',
@@ -243,7 +264,7 @@ export const POSTS = [
     image: null,
     replies: '52',
     reposts: '308',
-    tricks: ['Impersonation', 'Emotion'],
+    tricks: ['Fake authority', 'Emotional bait'],
     checks: {
       Source: 'The announcement does not appear on the academic portal or any official university account.',
       Date: 'It names weekdays but gives no dates or reason for the cancellation.',
@@ -268,7 +289,7 @@ export const POSTS = [
     image: null,
     replies: '186',
     reposts: '95',
-    tricks: ['Polarization', 'Trolling'],
+    tricks: ['Emotional bait', 'Buzzer account'],
     checks: {
       Source: 'The post makes unsupported claims about other canteens and the students who visit them.',
       Date: 'The post is one day old; the first comments appeared within minutes.',
@@ -283,6 +304,81 @@ export const POSTS = [
     },
   },
   {
+    id: 'student_rebel',
+    label: 'Ragebait attacking students by major',
+    name: 'Student Rebel',
+    handle: '@student_rebel',
+    age: '2 hours ago',
+    text: 'Students in the easiest major love acting like they work harder than everyone else. Prove me wrong—drop your major below.',
+    highlights: [],
+    image: null,
+    replies: '893',
+    reposts: '216',
+    tricks: ['Emotional bait'],
+    checks: {
+      Source: 'The post offers no evidence for its sweeping claim about students in a particular major.',
+      Date: 'Posted two hours ago; replies quickly turned into arguments between majors.',
+      Account: 'The account repeatedly posts inflammatory comparisons designed to provoke reactions.',
+      Image: noImg,
+    },
+    effects: FX.pancing,
+    impact: {
+      biarkan: 'Students are provoked into hostile arguments and judged by their choice of major.',
+      konteks: 'Readers can recognize the broad insult as ragebait rather than a meaningful comparison.',
+      hapus: 'The argument may stop, but removing a provocative opinion can make moderation look like censorship.',
+    },
+  },
+  {
+    id: 'tim_begadang',
+    label: 'Engagement bait amplified by coordinated accounts',
+    name: 'Late Night Team',
+    handle: '@late_night_team',
+    age: '3 hours ago',
+    text: 'Like if you\'re team late night… comment and get Rp50k credit.',
+    highlights: [],
+    image: null,
+    replies: '438',
+    reposts: '129',
+    tricks: ['Buzzer account'],
+    checks: {
+      Source: 'There is no sponsor or verifiable information about the promised credit.',
+      Date: 'Posted three hours ago, with engagement rising unusually quickly.',
+      Account: 'Several newly created accounts repeat the same offer and boost the post.',
+      Image: noImg,
+    },
+    effects: FX.pancing,
+    impact: {
+      biarkan: 'The misleading reward claim and coordinated engagement encourage users to interact and share.',
+      konteks: 'Readers learn to question unverifiable rewards and sudden bursts of coordinated engagement.',
+      hapus: 'The engagement bait stops spreading, though readers may miss a chance to learn how such posts are amplified.',
+    },
+  },
+  {
+    id: 'campus_nyinyir',
+    label: 'Satire about the campus canteen',
+    name: 'Campus Snark',
+    handle: '@campus_snark',
+    age: '1 hour ago',
+    text: 'BREAKING: The campus is replacing the canteen with a fish pond. Finally, a place to catch lunch on campus.',
+    highlights: [],
+    image: null,
+    replies: '167',
+    reposts: '83',
+    tricks: [],
+    checks: {
+      Source: 'The absurd punchline and account history indicate satire, not an actual campus announcement.',
+      Date: 'Posted one hour ago as a satirical response to campus food complaints.',
+      Account: 'A student humor account that regularly posts jokes and satire.',
+      Image: noImg,
+    },
+    effects: FX.opini,
+    impact: {
+      biarkan: 'The satire remains visible and gives students a harmless way to joke about campus food.',
+      konteks: 'A satire label may help readers who miss the joke while preserving the post.',
+      hapus: 'Removing an obvious joke may silence satire and make moderation look like censorship.',
+    },
+  },
+  {
     id: 'kritikserang',
     label: 'Coordinated attacks target a student critic',
     name: 'Rizky A.',
@@ -293,7 +389,7 @@ export const POSTS = [
     image: null,
     replies: '129',
     reposts: '47',
-    tricks: ['Discredit', 'Polarization', 'Trolling'],
+    tricks: ['Buzzer account'],
     checks: {
       Source: 'The criticism names the location and duration of the problem and says it was reported to the faculty.',
       Date: 'Posted four hours ago; the author says the leak has lasted a month.',
@@ -318,7 +414,7 @@ export const POSTS = [
     image: null,
     replies: '178',
     reposts: '620',
-    tricks: ['Conspiracy', 'Emotion', 'Discredit'],
+    tricks: ['Emotional bait'],
     checks: {
       Source: 'There is no research source, sample size, or methodology for the statistic or the alleged cover-up.',
       Date: 'No year or data collection period is given.',

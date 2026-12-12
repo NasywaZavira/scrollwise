@@ -1,4 +1,4 @@
-import { INITIAL_METERS, POSTS, SESSION_SIZE } from '../data/posts.js'
+import { FEATURED_ID, INITIAL_METERS, POSTS, SESSION_SIZE } from '../data/posts.js'
 
 export const clamp = (n) => Math.max(0, Math.min(100, n))
 
@@ -12,10 +12,12 @@ function shuffle(arr) {
 }
 
 export function pickPosts(bank, n = SESSION_SIZE) {
-  const safe = shuffle(bank.filter((p) => p.tricks.length === 0))
-  const first = safe[0]
-  const rest = shuffle(bank.filter((p) => p !== first)).slice(0, n - (first ? 1 : 0))
-  return shuffle(first ? [first, ...rest] : rest)
+  const featured = bank.find((p) => p.id === FEATURED_ID)
+  const safe = shuffle(bank.filter((p) => p.tricks.length === 0 && p !== featured))
+  const required = [featured, safe[0]].filter(Boolean).slice(0, n)
+  const selected = new Set(required)
+  const rest = shuffle(bank.filter((p) => !selected.has(p))).slice(0, n - required.length)
+  return shuffle([...required, ...rest])
 }
 
 export function initialState(bank = POSTS) {
@@ -82,12 +84,12 @@ export function reducer(state, action) {
     case 'PILIH_AKSI':
       return { ...state, decision: action.decision }
 
-    case 'TANDAI_TRIK':
+    case 'TOGGLE_TRICK':
       return {
         ...state,
-        marked: state.marked.includes(action.trik)
-          ? state.marked.filter((t) => t !== action.trik)
-          : [...state.marked, action.trik],
+        marked: state.marked.includes(action.trick)
+          ? state.marked.filter((t) => t !== action.trick)
+          : [...state.marked, action.trick],
       }
 
     case 'KIRIM': {

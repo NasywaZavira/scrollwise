@@ -27,13 +27,13 @@ export default function Laporan({ state, dispatch }) {
   return (
     <div className="report">
       <h1>Final Report</h1>
-      <p className="muted">Tactics identified or missed, and their ethical impact</p>
+      <p className="muted">Tricks identified or missed, and their ethical impact</p>
       <section className="card summary">
         <div>
           <div className="muted">Rating</div>
           <div className="big">{rating}</div>
           <div className="muted">
-            Tactic score {acc}%
+            Trick score {acc}%
             {sum(r.wrong) > 0 && ` · ${sum(r.wrong)} incorrect selections`}
           </div>
         </div>
@@ -42,8 +42,8 @@ export default function Laporan({ state, dispatch }) {
         </div>
       </section>
       <div className="cols">
-        <List title="Identified tactics" rows={r.recognized} />
-        <List title="Missed tactics" rows={r.missed} bad />
+        <List title="Identified tricks" rows={r.recognized} />
+        <List title="Missed tricks" rows={r.missed} bad />
         <section className="card">
           <div className="muted">Ethical impact</div>
           {r.impacts.map((i) => (
