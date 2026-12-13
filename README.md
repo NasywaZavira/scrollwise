@@ -2,6 +2,10 @@
 
 Scroll Wise is a digital literacy game for university students. Review campus posts, check their sources and context, choose a moderation action, and identify the tricks used to mislead or provoke readers.
 
+## Play online
+
+Access the game at [https://nasywazavira.github.io/scrollwise/](https://nasywazavira.github.io/scrollwise/).
+
 ## Run locally
 
 Install [Node.js](https://nodejs.org/) and npm, then run these commands from the project directory:
